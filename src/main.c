@@ -42,15 +42,8 @@ int print_data(boggle_data_t *data)
     return 0;
 }
 
-int main(int argc, char *argv[])
+int parse_data(boggle_data_t *data, char *argv[])
 {
-    boggle_data_t *data = NULL;
-
-    if (!argv || argc < 3)
-        return 84;
-    data = init_struct();
-    if (!data)
-        return 84;
     for (int i = 1; argv[i]; i++) {
         if (strcmp(argv[i], "-g") == 0 && argv[i + 1]) {
             data->grid = strdup(argv[i + 1]);
@@ -67,6 +60,22 @@ int main(int argc, char *argv[])
             i++;
             continue;
         }
+        free_struct(data);
+        return 84;
+    }
+    return 0;
+}
+
+int main(int argc, char *argv[])
+{
+    boggle_data_t *data = NULL;
+
+    if (!argv || argc < 3)
+        return 84;
+    data = init_struct();
+    if (!data)
+        return 84;
+    if (parse_data(data, argv)) {
         free_struct(data);
         return 84;
     }
