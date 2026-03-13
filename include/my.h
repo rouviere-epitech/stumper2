@@ -27,7 +27,7 @@ int my_putstr(char const *str);
 int my_strlen(char const *str);
 int atoi_error(int n, char *str);
 void display_grid(char *grid, int nb_size);
-int check_strings(char const *first_string, char const *second_string);
+int check_strings(boggle_data_t *data);
 int my_perror(char const *str);
 int my_put_nbr(int nb);
 void free_struct(boggle_data_t *data);
