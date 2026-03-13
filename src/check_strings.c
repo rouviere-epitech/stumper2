@@ -6,15 +6,17 @@
 */
 #include "my.h"
 
-int check_strings(char const *first_string, char const *second_string)
+int check_strings(boggle_data_t *data)
 {
     unsigned long pos = 0;
 
-    for (unsigned long i = 0; second_string[i] != '\0'; i++) {
-        if (first_string[pos] == second_string[i])
+    for (unsigned long i = 0; data->grid[i] != '\0'; i++) {
+        if (data->word[pos] == data->grid[i]) {
+            data->grid[i] -= 32;
             pos++;
+        }
     }
-    if (first_string[pos] == '\0')
+    if (data->word[pos] == '\0')
         return 1;
     return 0;
 }

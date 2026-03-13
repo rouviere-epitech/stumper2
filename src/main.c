@@ -11,7 +11,7 @@ int try_word(boggle_data_t *data)
 {
     if (!data || !data->word || !data->grid)
         return 84;
-    if (check_strings(data->word, data->grid)) {
+    if (check_strings(data)) {
         display_grid(data->grid, data->grid_size);
         return 0;
     }
