@@ -1,3 +1,4 @@
+
 ##
 ## EPITECH PROJECT, 2026
 ## Makefile
@@ -14,6 +15,7 @@ SRC 	= 	src/main.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c \
 		lib/my_strlen.c \
+		lib/my_put_nbr.c \
 		src/atoi_error.c \
 		src/display_grid.c \
 		src/check_strings.c \
