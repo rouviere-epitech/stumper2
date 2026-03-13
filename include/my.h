@@ -23,4 +23,10 @@ int my_strlen(char const *str);
 int my_getnbr(char const *str);
 int atoi_error(int n, char *str);
 
+typedef struct boggle_data_s {
+    int grid_size;
+    char *grid;
+    char *word;
+} boggle_data_t;
+
 #endif /* MY */
