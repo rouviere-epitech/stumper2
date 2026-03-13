@@ -24,6 +24,7 @@ int my_getnbr(char const *str);
 int atoi_error(int n, char *str);
 void display_grid(char *grid, int nb_size);
 int check_strings(char const *first_string, char const *second_string);
+int my_perror(char const *str);
 
 typedef struct boggle_data_s {
     int grid_size;

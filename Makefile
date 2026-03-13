@@ -18,7 +18,9 @@ SRC 	= 	src/main.c \
 		lib/my_strlen.c \
 		lib/my_getnbr.c \
 		src/atoi_error.c \
-		src/display_grid.c
+		src/display_grid.c \
+		src/check_strings.c \
+		src/my_perror.c
 
 OBJ = 	$(SRC:.c=.o)
 
