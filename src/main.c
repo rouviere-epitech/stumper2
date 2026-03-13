@@ -37,7 +37,8 @@ int main(int argc, char *argv[])
         free_struct(data);
         return 84;
     }
-    if (data->grid_size == 0 || (data->grid_size * data->grid_size) != (int)strlen(data->grid)) {
+    if (data->grid_size == 0 || (data->grid_size * data->grid_size)
+        != (int)strlen(data->grid)) {
         free_struct(data);
         return 84;
     }
