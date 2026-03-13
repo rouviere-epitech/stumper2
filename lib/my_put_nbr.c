@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** Head
+** Boggle
 ** File description:
 ** Prints an integer to stdout.
 */
