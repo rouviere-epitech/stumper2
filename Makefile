@@ -11,12 +11,9 @@ CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
 SRC 	= 	src/main.c \
-		lib/my_put_nbr.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c \
-		lib/my_strcmp.c \
 		lib/my_strlen.c \
-		lib/my_getnbr.c \
 		src/atoi_error.c \
 		src/display_grid.c \
 		src/check_strings.c \

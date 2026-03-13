@@ -15,12 +15,9 @@
     #include <unistd.h>
     #include <sys/stat.h>
 
-int my_put_nbr(int nb);
 int my_putchar(char c);
 int my_putstr(char const *str);
-int my_strcmp(char *s1, char *s2);
 int my_strlen(char const *str);
-int my_getnbr(char const *str);
 int atoi_error(int n, char *str);
 void display_grid(char *grid, int nb_size);
 int check_strings(char const *first_string, char const *second_string);
