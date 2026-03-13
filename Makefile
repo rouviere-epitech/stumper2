@@ -5,14 +5,12 @@
 ## Configuration file to automate program compilation.
 ##
 
-NAME = 
+NAME = boggle
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
 SRC 	= 	src/main.c \
-		src/file/open_file.c \
-		src/file/print_line.c \
 		lib/my_put_nbr.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c \
