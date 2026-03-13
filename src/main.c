@@ -24,13 +24,8 @@ int try_word(boggle_data_t *data)
     return 0;
 }
 
-int loop_try(boggle_data_t *data)
+int loop_try(boggle_data_t *data, size_t size, ssize_t len)
 {
-    size_t size = 0;
-    ssize_t len = 0;
-
-    if (!data)
-        return 84;
     while (1) {
         my_putstr("> ");
         len = getline(&data->word, &size, stdin);
@@ -48,9 +43,25 @@ int loop_try(boggle_data_t *data)
             return 84;
         if (my_perror(data->word))
             return 84;
-        if (my_perror("\" is not in the grid.\n"))
-            return 84;
+        my_perror("\" is not in the grid.\n");
     }
+    return 0;
+}
+
+int get_all_data(boggle_data_t *data)
+{
+    ssize_t len = 0;
+    size_t size = 0;
+
+    if (data->grid_size == 0 || (data->grid_size * data->grid_size)
+        != (int)strlen(data->grid)) {
+        free_struct(data);
+        return 84;
+    }
+    if (data->word)
+        try_word(data);
+    else
+        loop_try(data, len, size);
 }
 
 int main(int argc, char *argv[])
@@ -66,15 +77,7 @@ int main(int argc, char *argv[])
         free_struct(data);
         return 84;
     }
-    if (data->grid_size == 0 || (data->grid_size * data->grid_size)
-        != (int)strlen(data->grid)) {
-        free_struct(data);
-        return 84;
-    }
-    if (data->word)
-        try_word(data);
-    else
-        loop_try(data);
+    get_all_data(data);
     free_struct(data);
     return 0;
 }
