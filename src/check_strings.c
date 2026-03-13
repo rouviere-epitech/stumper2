@@ -14,12 +14,7 @@ int check_strings(char const *first_string, char const *second_string)
         if (first_string[pos] == second_string[i])
             pos++;
     }
-    if (first_string[pos] == '\0') {
-        if (write(1, "1\n", 2) == -1)
-            return 84;
-    } else {
-        if (write(1, "0\n", 2) == -1)
-            return 84;
-    }
+    if (first_string[pos] == '\0')
+        return 1;
     return 0;
 }
