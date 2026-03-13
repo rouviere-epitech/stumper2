@@ -10,11 +10,11 @@
 static void display_body(char *grid, int nb_size)
 {
     int indice = 0;
-    int i = 0;
+    int i;
 
     while (indice != (nb_size * nb_size)) {
         my_putstr("| ");
-        for (; i != nb_size; i++) {
+        for (i = 0; i != nb_size; i++) {
             my_putchar(grid[indice]);
             my_putchar(' ');
             indice++;
@@ -37,6 +37,7 @@ static void display_plus(int nb_size)
 void display_grid(char *grid, int nb_size)
 {
     display_plus(nb_size);
+    my_putchar('\n');
     display_body(grid, nb_size);
     display_plus(nb_size);
     my_putchar('\n');

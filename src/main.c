@@ -12,7 +12,7 @@ int try_word(boggle_data_t *data)
     if (!data || !data->word || !data->grid)
         return 84;
     if (check_strings(data->word, data->grid)) {
-        my_putstr("win");
+        display_grid(data->grid, data->grid_size);
         return 0;
     }
     if (my_perror("The word \""))
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
         free_struct(data);
         return 84;
     }
-    if (data->grid_size != (int)strlen(data->grid)) {
+    if (data->grid_size == 0 || (data->grid_size * data->grid_size) != (int)strlen(data->grid)) {
         free_struct(data);
         return 84;
     }
