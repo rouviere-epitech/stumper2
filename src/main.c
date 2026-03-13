@@ -66,6 +66,18 @@ int parse_data(boggle_data_t *data, char *argv[])
     return 0;
 }
 
+int try_word(boggle_data_t *data)
+{
+    if (!data || !data->word || !data->grid)
+        return 84;
+    if (check_strings(data->word, data->word)) {
+        my_putstr("win");
+        return 0;
+    }
+    my_putstr("fail");
+    return 0;
+}
+
 int main(int argc, char *argv[])
 {
     boggle_data_t *data = NULL;
@@ -79,7 +91,12 @@ int main(int argc, char *argv[])
         free_struct(data);
         return 84;
     }
-    print_data(data);
+    if (data->grid_size != (int)strlen(data->grid)) {
+        free_struct(data);
+        return 84;
+    }
+    if (data->word)
+        try_word(data);
     free_struct(data);
     return 0;
 }
