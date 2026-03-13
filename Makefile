@@ -19,7 +19,10 @@ SRC 	= 	src/main.c \
 		src/atoi_error.c \
 		src/display_grid.c \
 		src/check_strings.c \
-		src/my_perror.c
+		src/my_perror.c \
+		src/parse_data.c \
+		src/free_struct.c \
+		src/init_struct.c
 
 OBJ = 	$(SRC:.c=.o)
 
