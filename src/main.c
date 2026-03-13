@@ -62,6 +62,7 @@ int get_all_data(boggle_data_t *data)
         try_word(data);
     else
         loop_try(data, len, size);
+    return 0;
 }
 
 int main(int argc, char *argv[])
