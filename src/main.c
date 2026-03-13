@@ -15,7 +15,12 @@ int try_word(boggle_data_t *data)
         my_putstr("win");
         return 0;
     }
-    my_putstr("fail");
+    if (my_perror("The word \""))
+        return 84;
+    if (my_perror(data->word))
+        return 84;
+    if (my_perror("\" is not in the grid.\n"))
+        return 84;
     return 0;
 }
 
